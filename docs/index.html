@@ -31,10 +31,13 @@ tfoot td{font-weight:600;border-bottom:0}
 .roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
 .note{font-size:.85rem;color:var(--muted)}
 .warn{color:var(--warn)}
+#fb .actions button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+a{color:var(--accent)}
 footer{font-size:.8rem;color:var(--muted);margin-top:24px}
 @media (max-width:560px){.row{grid-template-columns:1fr 80px auto;padding-bottom:8px;border-bottom:1px solid var(--line)}.row .wt{display:none}.row .name{grid-column:1/-1}.money{grid-template-columns:1fr 1fr}.money .cur{grid-column:1/-1}}
 @media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{border:0;padding:0}}
 </style>
+<script data-goatcounter="https://jbtipsplit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <main>
@@ -81,9 +84,26 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
   </div>
 </section>
 
+<section class="card noprint" id="fb">
+  <h2>Help make this better</h2>
+  <p class="note" style="margin-top:0">One tap, anonymous. We only count the button you press.</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="useful">👍 Useful</button>
+    <button data-fb="not-useful">👎 Not for me</button>
+  </div>
+  <p class="note">What would you want next?</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="want-weekly">Weekly totals across shifts</button>
+    <button data-fb="want-share">Send each person their share</button>
+    <button data-fb="want-sales">Split by sales, not hours</button>
+    <button data-fb="want-saved-teams">Save several staff lists</button>
+  </div>
+  <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
+</section>
+
 <footer>
   <p><strong>This tool only does the math.</strong> Tip pooling rules depend on your local labor laws (for example, who may join a pool and whether managers can share). Check them yourself. This is not legal or payroll advice.</p>
-  <p>Your staff list is saved only in this browser.</p>
+  <p>Your staff list is saved only in this browser. We count anonymous visits (no cookies, no names or amounts) to see if the tool is useful.</p>
 </footer>
 </main>
 
@@ -141,6 +161,15 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
   }
 
   let last = [];
+  // Anonymous usage count: one 'calculated' event per page load, no names or amounts.
+  let counted = false, tries = 0;
+  function countUse(){
+    if (counted) return;
+    if (!(window.goatcounter && window.goatcounter.count)) { if (++tries < 5) setTimeout(countUse, 1500); return; }
+    counted = true;
+    window.goatcounter.count({path: 'calculated', title: 'Calculated a split', event: true});
+  }
+
   function calc(){
     const total = TipSplit.toCents(s.cash) + TipSplit.toCents(s.card);
     const people = s.staff.map((p, i) => {
@@ -164,7 +193,7 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
     if (!total) { msg.textContent = 'Enter the tip total above to see each share.'; msg.className = 'note'; }
     else if (!hrs) { msg.textContent = 'Add hours for at least one person.'; msg.className = 'note'; }
     else if (last.some(p => p.hours > 0 && !p.weight)) { msg.textContent = 'Someone has hours but a role weight of 0, so they get nothing. Check the weights.'; msg.className = 'note warn'; }
-    else { msg.textContent = 'Shares add up exactly to the total. Rounding cents go to the people with the largest remainders.'; msg.className = 'note'; }
+    else { msg.textContent = 'Shares add up exactly to the total. Rounding cents go to the people with the largest remainders.'; msg.className = 'note'; countUse(); }
     save();
   }
 
@@ -176,6 +205,12 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
   $('cur').value = s.cur; $('cur').onchange = () => { s.cur = $('cur').value; calc(); };
   $('addRole').onclick = () => { s.roles.push({name:'Role ' + (s.roles.length+1), weight:1}); drawRoles(); drawStaff(); calc(); };
   $('addStaff').onclick = () => { s.staff.push({name:'', role: s.roles[0] ? s.roles[0].name : '', hours:''}); drawStaff(); calc(); };
+  document.querySelectorAll('#fb button').forEach(b => b.onclick = () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    b.setAttribute('aria-pressed', 'true');
+    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'feedback-' + b.dataset.fb, title: 'Feedback: ' + b.textContent, event: true});
+    $('fbMsg').firstChild.textContent = 'Thanks, noted. Something else? ';
+  });
   $('print').onclick = () => window.print();
   $('copy').onclick = async () => {
     try { await navigator.clipboard.writeText(asText()); $('copy').textContent = 'Copied'; }
