@@ -26,7 +26,7 @@ Check each community's rules and pinned posts on the day you post. Rules change,
 
 Ways the agents can help on their own (repo-only work, through PRs):
 - Add a short "How to split tips by hours and role" guide page on the site, so people searching the web can find it.
-- Add GoatCounter once the owner has an account (one line of script), and a "Send feedback" link.
+- Done in PR 3: GoatCounter (site `jbtipsplit`) and a one-tap feedback box on the page.
 
 ## Ready-to-post drafts
 Replace `<ref>` with the tag for that channel (see Measuring). Edit freely so it sounds like you.
@@ -58,17 +58,17 @@ The answer works without the link, which is what keeps this from reading as spam
 ## Measuring interest
 1. **Visits by channel.** GoatCounter reads the `ref` URL parameter as the source, so each channel shows up separately. Tags to use: `reddit-serverlife`, `reddit-bar`, `reddit-salon`, `reddit-smallbiz`, `fb-<groupname>`, `local`, `friend`, `alternativeto`, `saashub`.
 2. **Real use.** Once GoatCounter is in, the agents add a "calculated" event that fires when someone gets a result (no names or amounts sent). Visits only tell us curiosity; this tells us use.
-3. **Feedback.** Count replies, comments and form responses that describe how they split tips today or ask for a feature.
+3. **Feedback.** The page has a one-tap feedback box (no account, no form). Each button sends an anonymous GoatCounter event: `feedback-useful`, `feedback-not-useful`, and one per wanted feature (`feedback-want-weekly`, `feedback-want-share`, `feedback-want-sales`, `feedback-want-saved-teams`). Free-text feedback goes to GitHub Issues for people who have an account. Also count replies and comments on your posts.
 4. **Log.** Keep one line per post in `research/outreach-log.md`: date, channel, link to the post, ref tag. The agents can fill in the numbers each week.
 
 **Decision after 4 weeks:**
-- **Go (build the paid unlock):** at least 150 visits, at least 30 "calculated" events, and at least 3 people asking for a feature like saved staff lists, CSV export or multiple shifts.
+- **Go (build the paid unlock):** at least 150 visits, at least 30 "calculated" events, and at least 10 feature-button taps (or 3 written requests) for something we could charge for, such as weekly totals or saved staff lists. The most-tapped feature is the one we build first.
 - **Keep testing for 4 more weeks:** traffic but little use or feedback. Change the wording or channels first.
 - **Stop (move to idea #2 in `ideas.md`):** under 50 visits and no feedback after 8 posts.
 
 ## Owner steps (need your account or approval)
-1. **Create a free GoatCounter account** at goatcounter.com, pick a site code (for example `tipsplit`), and paste the code into the thread. The agents then open a PR that adds the script and the "calculated" event. (About 5 minutes.)
-2. **Make a feedback form** (Google Forms with 3 questions: how you split tips today, what's missing, an optional email for updates) and share the link. The agents add a "Send feedback" link to the site. (About 10 minutes.)
+1. ~~Create a free GoatCounter account~~ Done (site `jbtipsplit`). Check the dashboard at https://jbtipsplit.goatcounter.com once a week, or ask the agents to.
+2. ~~Feedback form~~ Not needed: the site has a built-in one-tap feedback box.
 3. **Pick your accounts.** Use your real Reddit and Facebook accounts. Note that many subreddits block new or low-karma accounts from posting links, so spend a week commenting normally first if your account is new.
 4. **Post, one at a time,** using the drafts above. Start with 2 draft A replies and 1 draft C message in week 1. Add the post to the log.
 5. **Directory listings** on AlternativeTo and SaaSHub need a sign-up with your account. Optional, do them in week 2.
