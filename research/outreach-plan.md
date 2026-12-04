@@ -67,7 +67,7 @@ The answer works without the link, which is what keeps this from reading as spam
 - **Stop (move to idea #2 in `ideas.md`):** under 50 visits and no feedback after 8 posts.
 
 ## Owner steps (need your account or approval)
-1. ~~Create a free GoatCounter account~~ Done (site `jbtipsplit`). Check the dashboard at https://jbtipsplit.goatcounter.com once a week, or ask the agents to.
+1. ~~Create a free GoatCounter account~~ Done (site `jbtipsplit`). Check the dashboard at https://jbtipsplit.goatcounter.com once a week (you sign in to see it).
 2. ~~Feedback form~~ Not needed: the site has a built-in one-tap feedback box.
 3. **Pick your accounts.** Use your real Reddit and Facebook accounts. Note that many subreddits block new or low-karma accounts from posting links, so spend a week commenting normally first if your account is new.
 4. **Post, one at a time,** using the drafts above. Start with 2 draft A replies and 1 draft C message in week 1. Add the post to the log.
