@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restaurant Tip Pool Calculator – split tips by hours and role</title>
+<meta name="description" content="Split a restaurant's pooled tips between servers, bartenders, bussers, hosts and kitchen staff by hours and role. Free, no sign-up, printable.">
+<link rel="canonical" href="https://jeromebalico.github.io/micro-tool-agent/restaurant-tip-pool-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tip Split">
+<meta property="og:title" content="Restaurant Tip Pool Calculator – split tips by hours and role">
+<meta property="og:description" content="Split a restaurant's pooled tips between servers, bartenders, bussers, hosts and kitchen staff by hours and role. Free, no sign-up, printable.">
+<meta property="og:url" content="https://jeromebalico.github.io/micro-tool-agent/restaurant-tip-pool-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Tip Split",
+   "url": "https://jeromebalico.github.io/micro-tool-agent/restaurant-tip-pool-calculator/",
+   "description": "Split a restaurant's pooled tips between servers, bartenders, bussers, hosts and kitchen staff by hours and role. Free, no sign-up, printable.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do I split tips between front and back of house?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Give each role a weight, for example 1 for servers and 0.5 for kitchen staff, then multiply each person's hours by their weight. Each person's share is the total tips times their points divided by everyone's points."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should cash and card tips be pooled together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many restaurants pool both. Enter them separately here and Tip Split adds them up before splitting."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I save my staff list?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Your roles and staff are saved in this browser, so next shift you only change hours and tips. To keep several lists and weekly totals, see Tip Split Pro."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tip Split",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Restaurant tip pool calculator",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/restaurant-tip-pool-calculator/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script data-goatcounter="https://jbtipsplit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<header class="noprint">
+  <nav class="crumbs"><a href="../">Tip Split</a> › Restaurant tip pool calculator</nav>
+  <h1>Restaurant tip pool calculator</h1>
+  <p class="sub">Share a shift's pooled tips between front and back of house, weighted by role and hours worked.</p>
+  <p class="intro">Set a weight for each role, enter who worked and for how long, and add the cash and card tips. You get each person's share to the cent, ready to print or paste into your group chat.</p>
+</header>
+
+<section class="card noprint">
+  <h2>1. Tips for this shift</h2>
+  <div class="money">
+    <div><label for="cash">Cash tips</label><input id="cash" inputmode="decimal" placeholder="0.00"></div>
+    <div><label for="card">Card tips</label><input id="card" inputmode="decimal" placeholder="0.00"></div>
+    <div class="cur"><label for="cur">Currency</label><select id="cur"></select></div>
+  </div>
+</section>
+
+<section class="card noprint">
+  <h2>2. Role weights</h2>
+  <p class="note">A weight of 1 means one share per hour. Give a role 1.5 to earn 50% more per hour, or 0.5 for half.</p>
+  <div class="roles" id="roles"></div>
+  <div class="actions"><button id="addRole">+ Add role</button></div>
+</section>
+
+<section class="card noprint">
+  <h2>3. Who worked</h2>
+  <div id="staff"></div>
+  <div class="actions"><button id="addStaff">+ Add person</button></div>
+</section>
+
+<section class="card" id="result">
+  <h2 id="resTitle">Breakdown</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th class="n">Hours</th><th class="n">Share</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="n" id="totHours"></td><td class="n" id="totAmt"></td></tr></tfoot>
+  </table>
+  <p class="note" id="msg"></p>
+  <div class="actions noprint">
+    <button class="primary" id="print">Print</button>
+    <button id="copy">Copy as text</button>
+    <button id="csv">Download CSV</button>
+    <button id="reset">Start over</button>
+  </div>
+</section>
+
+<section class="card noprint" id="fb">
+  <h2>Help make this better</h2>
+  <p class="note" style="margin-top:0">One tap, anonymous. We only count the button you press.</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="useful">👍 Useful</button>
+    <button data-fb="not-useful">👎 Not for me</button>
+  </div>
+  <p class="note">What would you want next?</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="want-weekly">Weekly totals across shifts</button>
+    <button data-fb="want-share">Send each person their share</button>
+    <button data-fb="want-sales">Split by sales, not hours</button>
+    <button data-fb="want-saved-teams">Save several staff lists</button>
+  </div>
+  <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
+</section>
+
+<section class="card noprint pro-cta">
+  <h2>Need this every shift?</h2>
+  <p class="note" style="margin-top:0">Tip Split Pro saves several staff lists, logs each shift and adds up every person's tips for the week or month. Works offline.</p>
+  <div class="actions" style="margin-top:0"><a class="btn" href="../pro/">See Tip Split Pro</a></div>
+</section>
+
+<section class="card prose">
+  <h2>Worked example: a $1,000 night</h2>
+  <p>Weights: servers and bartenders 1, bussers, hosts and kitchen 0.5. Everyone works 8 hours.</p><table><thead><tr><th>Who</th><th>Points</th><th class="n">Share</th></tr></thead><tbody><tr><td>2 servers</td><td>8 each</td><td class="n">$200 each</td></tr><tr><td>Bartender</td><td>8</td><td class="n">$200</td></tr><tr><td>Busser</td><td>4</td><td class="n">$100</td></tr><tr><td>Host</td><td>4</td><td class="n">$100</td></tr><tr><td>2 cooks</td><td>4 each</td><td class="n">$100 each</td></tr></tbody></table><p>That's 40 points in total, so each point is worth $1,000 ÷ 40 = $25.</p>
+</section>
+
+<section class="card prose">
+  <h2>Choosing role weights</h2>
+  <ul><li>Start with 1 for the roles that earn most of the tips (usually servers and bartenders).</li><li>Use 0.5 or similar for support roles such as bussers, runners and hosts.</li><li>Agree the weights with the team in advance and post them, so nobody is surprised at the end of the night.</li><li>Change a weight and the breakdown updates instantly, so you can show the team what a change would mean.</li></ul>
+</section>
+
+<section class="card prose">
+  <h2>Can the kitchen share in the tip pool?</h2>
+  <p>It depends on your local law and how staff are paid. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa" rel="noopener">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</p>
+</section>
+
+<section class="card prose" id="faq">
+  <h2>Questions</h2>
+  <h3>How do I split tips between front and back of house?</h3>
+  <p>Give each role a weight, for example 1 for servers and 0.5 for kitchen staff, then multiply each person's hours by their weight. Each person's share is the total tips times their points divided by everyone's points.</p>
+  <h3>Should cash and card tips be pooled together?</h3>
+  <p>Many restaurants pool both. Enter them separately here and Tip Split adds them up before splitting.</p>
+  <h3>Can I save my staff list?</h3>
+  <p>Yes. Your roles and staff are saved in this browser, so next shift you only change hours and tips. To keep several lists and weekly totals, see Tip Split Pro.</p>
+</section>
+
+<nav class="card noprint related">
+  <h2>More tip calculators and guides</h2>
+  <ul>
+    <li><a href="../">Free tip split calculator</a></li>
+    <li><a href="../bartender-tip-out-calculator/">Bartender tip out calculator</a></li>
+    <li><a href="../coffee-shop-tip-jar-calculator/">Coffee shop tip jar calculator</a></li>
+    <li><a href="../how-to-split-tips/">How to split tips fairly</a></li>
+    <li><a href="../salon-tip-split-calculator/">Salon tip split calculator</a></li>
+    <li><a href="../tip-pool-by-hours-calculator/">Tip pool calculator by hours worked</a></li>
+  </ul>
+</nav>
+
+<footer>
+  <p><strong>This tool only does the math.</strong> Tip pooling rules depend on your local labor laws (for example, who may join a pool and whether managers can share). Check them yourself. This is not legal or payroll advice.</p>
+  <p>Your staff list is saved only in this browser. We count anonymous visits (no cookies, no names or amounts) to see if the tool is useful.</p>
+</footer>
+</main>
+
+<script>window.TIPSPLIT_PRESET = {"roles":[{"name":"Server","weight":1},{"name":"Bartender","weight":1},{"name":"Busser","weight":0.5},{"name":"Host","weight":0.5},{"name":"Kitchen","weight":0.5}],"staffRoles":["Server","Server","Bartender","Busser","Kitchen"]};</script>
+<script src="../split.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

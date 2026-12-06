@@ -1,0 +1,52 @@
+{
+  "slug": "salon-tip-split-calculator",
+  "updated": "2026-12-06",
+  "title": "Salon Tip Split Calculator – share tips with your team",
+  "description": "Split pooled salon or spa tips between stylists, assistants and front desk by hours and role. Free tip split calculator, no sign-up, prints cleanly.",
+  "h1": "Salon tip split calculator",
+  "sub": "Share pooled salon or spa tips between stylists, assistants and front desk, by hours and role.",
+  "intro": [
+    "Most stylists keep their own clients' tips. When a salon pools tips, for example card tips left on one ticket or tips meant for the whole team, this calculator shares them out by hours and role."
+  ],
+  "preset": {
+    "roles": [
+      {
+        "name": "Stylist",
+        "weight": 1
+      },
+      {
+        "name": "Assistant",
+        "weight": 0.5
+      },
+      {
+        "name": "Front desk",
+        "weight": 0.5
+      }
+    ],
+    "staffRoles": [
+      "Stylist",
+      "Stylist",
+      "Assistant"
+    ]
+  },
+  "sections": [
+    {
+      "h": "Worked example: $480 in pooled tips",
+      "html": "<p>Two stylists work 8 hours at weight 1 (16 points) and an assistant works 8 hours at weight 0.5 (4 points). That's 20 points, or $24 a point: each stylist gets $192 and the assistant gets $96.</p>"
+    },
+    {
+      "h": "When salons pool tips",
+      "html": "<ul><li>Card tips left as one amount on a ticket that several people worked on.</li><li>Tips for assistants and shampoo staff, who often don't get tipped directly.</li><li>A team tip jar at the front desk.</li></ul><p>Booth renters usually work for themselves and keep their own tips. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do salon assistants get a share of tips?",
+      "a": "In many salons, yes: either the stylist tips out their assistant or the salon pools tips. Set the assistant's weight to match what your team agreed."
+    },
+    {
+      "q": "Does this work for spas and nail salons?",
+      "a": "Yes. Rename the roles, for example therapist or nail tech, and set their weights."
+    }
+  ]
+}

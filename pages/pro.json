@@ -1,0 +1,36 @@
+{
+  "slug": "pro",
+  "kind": "pro",
+  "updated": "2026-12-06",
+  "title": "Tip Split Pro – saved staff lists and weekly tip totals",
+  "description": "Tip Split Pro saves several staff lists, keeps a log of every shift and totals each person's tips for any week or month. Works offline. One-time purchase.",
+  "h1": "Tip Split Pro",
+  "sub": "For managers who split tips every shift: saved teams, a shift log and weekly totals.",
+  "intro": [
+    "The free calculator stays free. Pro is a single file you keep on your computer and open in your browser. It works offline and your data never leaves your device."
+  ],
+  "sections": [
+    {
+      "h": "What you get",
+      "html": "<ul><li><strong>Several saved staff lists</strong>, for example lunch and dinner crews, or two locations, each with their own roles and weights.</li><li><strong>A shift log.</strong> Save each shift's split with one tap and keep a history.</li><li><strong>Totals per person</strong> for any week, month or date range, with hours and tips side by side.</li><li><strong>CSV export</strong> for payroll or your accountant, and <strong>print-ready</strong> weekly sheets.</li><li><strong>A blank tip-out sheet</strong> to print for days the computer is off.</li><li><strong>Backup and restore</strong> to a file, so you can move your data to another device.</li></ul>"
+    },
+    {
+      "h": "How it works",
+      "html": "<ol><li>Buy once through our checkout partner and download the file.</li><li>Save it on your computer and open it in Chrome, Edge, Safari or Firefox.</li><li>Bookmark it. It keeps working without internet.</li></ol><p>Pro is made for a computer or laptop, such as the one in the office or at the till. Phones can't always open a saved file in a full browser.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the free calculator going away?",
+      "a": "No. The free calculator stays free."
+    },
+    {
+      "q": "Do I need an account?",
+      "a": "No. There's no login. Your data is stored in the browser on your device. Use backup to move it to another device."
+    },
+    {
+      "q": "Is this payroll or legal advice?",
+      "a": "No. Tip Split Pro only does the math and keeps records for you. Check the tip rules where you work."
+    }
+  ]
+}

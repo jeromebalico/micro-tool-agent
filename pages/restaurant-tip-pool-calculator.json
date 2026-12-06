@@ -1,0 +1,70 @@
+{
+  "slug": "restaurant-tip-pool-calculator",
+  "updated": "2026-12-06",
+  "title": "Restaurant Tip Pool Calculator – split tips by hours and role",
+  "description": "Split a restaurant's pooled tips between servers, bartenders, bussers, hosts and kitchen staff by hours and role. Free, no sign-up, printable.",
+  "h1": "Restaurant tip pool calculator",
+  "sub": "Share a shift's pooled tips between front and back of house, weighted by role and hours worked.",
+  "intro": [
+    "Set a weight for each role, enter who worked and for how long, and add the cash and card tips. You get each person's share to the cent, ready to print or paste into your group chat."
+  ],
+  "preset": {
+    "roles": [
+      {
+        "name": "Server",
+        "weight": 1
+      },
+      {
+        "name": "Bartender",
+        "weight": 1
+      },
+      {
+        "name": "Busser",
+        "weight": 0.5
+      },
+      {
+        "name": "Host",
+        "weight": 0.5
+      },
+      {
+        "name": "Kitchen",
+        "weight": 0.5
+      }
+    ],
+    "staffRoles": [
+      "Server",
+      "Server",
+      "Bartender",
+      "Busser",
+      "Kitchen"
+    ]
+  },
+  "sections": [
+    {
+      "h": "Worked example: a $1,000 night",
+      "html": "<p>Weights: servers and bartenders 1, bussers, hosts and kitchen 0.5. Everyone works 8 hours.</p><table><thead><tr><th>Who</th><th>Points</th><th class=\"n\">Share</th></tr></thead><tbody><tr><td>2 servers</td><td>8 each</td><td class=\"n\">$200 each</td></tr><tr><td>Bartender</td><td>8</td><td class=\"n\">$200</td></tr><tr><td>Busser</td><td>4</td><td class=\"n\">$100</td></tr><tr><td>Host</td><td>4</td><td class=\"n\">$100</td></tr><tr><td>2 cooks</td><td>4 each</td><td class=\"n\">$100 each</td></tr></tbody></table><p>That's 40 points in total, so each point is worth $1,000 ÷ 40 = $25.</p>"
+    },
+    {
+      "h": "Choosing role weights",
+      "html": "<ul><li>Start with 1 for the roles that earn most of the tips (usually servers and bartenders).</li><li>Use 0.5 or similar for support roles such as bussers, runners and hosts.</li><li>Agree the weights with the team in advance and post them, so nobody is surprised at the end of the night.</li><li>Change a weight and the breakdown updates instantly, so you can show the team what a change would mean.</li></ul>"
+    },
+    {
+      "h": "Can the kitchen share in the tip pool?",
+      "html": "<p>It depends on your local law and how staff are paid. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I split tips between front and back of house?",
+      "a": "Give each role a weight, for example 1 for servers and 0.5 for kitchen staff, then multiply each person's hours by their weight. Each person's share is the total tips times their points divided by everyone's points."
+    },
+    {
+      "q": "Should cash and card tips be pooled together?",
+      "a": "Many restaurants pool both. Enter them separately here and Tip Split adds them up before splitting."
+    },
+    {
+      "q": "Can I save my staff list?",
+      "a": "Yes. Your roles and staff are saved in this browser, so next shift you only change hours and tips. To keep several lists and weekly totals, see Tip Split Pro."
+    }
+  ]
+}

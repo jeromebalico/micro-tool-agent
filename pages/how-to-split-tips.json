@@ -1,0 +1,47 @@
+{
+  "slug": "how-to-split-tips",
+  "updated": "2026-12-06",
+  "title": "How to Split Tips Fairly: 5 Methods with Examples",
+  "description": "Five common ways to split tips (equal, by hours, by points, tip-out and by sales) with worked examples and a free calculator to do the math.",
+  "h1": "How to split tips fairly",
+  "sub": "Five common methods, with worked examples. Use the calculator for the math.",
+  "intro": [
+    "There's no single right way to split tips. The best method is one your team agrees on, writes down and applies the same way every shift. Here are the usual options."
+  ],
+  "sections": [
+    {
+      "h": "1. Split equally",
+      "html": "<p>Total tips ÷ number of people. Simple, but unfair when people work very different hours. Use it when everyone works the same shift. In the calculator, give everyone the same hours.</p>"
+    },
+    {
+      "h": "2. Split by hours worked",
+      "html": "<p>Everyone earns the same per hour. $500 over 20 total hours is $25 an hour, so someone working 8 hours gets $200. In the calculator, set every role's weight to 1.</p>"
+    },
+    {
+      "h": "3. Split by points (hours × role weight)",
+      "html": "<p>Each role gets a weight, such as servers 1 and bussers 0.5, and each person earns hours × weight points. Tips are shared by points. This is the method Tip Split uses by default, and it suits teams where some roles collect more of the tips.</p>"
+    },
+    {
+      "h": "4. Tip-outs",
+      "html": "<p>Each tipped employee passes a set percentage of their sales or tips to support staff, such as 2% of sales to the bar. It's quick per person, but harder to check across the team.</p>"
+    },
+    {
+      "h": "5. Split by sales",
+      "html": "<p>Each person's share follows the sales they rang up. It rewards top sellers but can leave support staff behind, so it's often combined with a tip-out.</p>"
+    },
+    {
+      "h": "Whatever you choose",
+      "html": "<ul><li>Write the method and the weights down, and share them with the team.</li><li>Show everyone the breakdown each shift.</li><li>Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</li></ul>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the fairest way to split tips?",
+      "a": "Most teams find a split by hours, or by hours times a role weight, the fairest, because it rewards time worked and accounts for different roles. What matters most is that the team agrees on it."
+    },
+    {
+      "q": "What is a tip pool?",
+      "a": "A tip pool collects tips from several employees and shares them out by an agreed rule, such as hours worked."
+    }
+  ]
+}

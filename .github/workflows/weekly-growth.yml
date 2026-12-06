@@ -1,0 +1,97 @@
+# Weekly growth agents. Runs every Monday 01:00 UTC (9 AM Philippine time) and on demand
+# (Actions tab > Weekly growth > Run workflow). Everything here stays inside GitHub:
+# it files a report issue and opens a pull request with a draft page for the owner to review.
+# It never posts to Reddit, Facebook or any other site, and never merges anything itself.
+name: Weekly growth
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-growth
+  cancel-in-progress: false
+
+jobs:
+  analytics-report:
+    # agents/analytics-reporter.md. Needs secret GOATCOUNTER_TOKEN (read-only GoatCounter API key).
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build report
+        env:
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: node scripts/analytics-report.js > report.md
+      - name: File report as an issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues" \
+            -f title="Weekly report $(date -u +%F)" \
+            -F body=@report.md \
+            -f "labels[]=weekly-report" > /dev/null
+          echo "Filed weekly report issue."
+
+  seo-page-draft:
+    # agents/seo-writer.md. Needs secret ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN,
+    # and Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Check for a Claude credential
+        id: cred
+        env:
+          A: ${{ secrets.ANTHROPIC_API_KEY }}
+          O: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          if [ -n "$A$O" ]; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "No Claude credential set; skipping the page draft."; fi
+      - uses: actions/checkout@v6
+        if: steps.cred.outputs.ok == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.cred.outputs.ok == 'true'
+        with:
+          node-version: 22
+      - name: Draft one new landing page
+        if: steps.cred.outputs.ok == 'true'
+        uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: |
+            You are the SEO writer agent. Read README.md, CLAUDE.md and agents/seo-writer.md, then follow
+            agents/seo-writer.md exactly: pick the top unchecked keyword in research/seo-keywords.md, write one
+            new page as pages/<slug>.json, tick the keyword, run `node scripts/build-pages.js` and
+            `node --test tests/*.test.js`, and fix any failure. Do not edit anything else. Do not run git.
+          claude_args: |
+            --max-turns 30
+            --allowedTools "Read,Write,Edit,Glob,Grep,Bash(node scripts/build-pages.js),Bash(node --test tests/*.test.js)"
+      - name: Rebuild and test
+        if: steps.cred.outputs.ok == 'true'
+        run: node scripts/build-pages.js && node --test tests/*.test.js
+      - name: Open a pull request for review
+        if: steps.cred.outputs.ok == 'true'
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: growth/seo-page-draft
+          delete-branch: true
+          add-paths: |
+            pages/
+            docs/
+            research/seo-keywords.md
+          commit-message: "Draft a new landing page (SEO writer agent)"
+          title: "Draft landing page from the SEO writer agent"
+          body: |
+            Weekly draft from `agents/seo-writer.md`. Tests and page validation passed in the workflow.
+            Please read the page (facts, tone, no legal claims) before merging. Merging publishes it.
+          labels: seo-draft
