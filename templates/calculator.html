@@ -1,0 +1,54 @@
+<section class="card noprint">
+  <h2>1. Tips for this shift</h2>
+  <div class="money">
+    <div><label for="cash">Cash tips</label><input id="cash" inputmode="decimal" placeholder="0.00"></div>
+    <div><label for="card">Card tips</label><input id="card" inputmode="decimal" placeholder="0.00"></div>
+    <div class="cur"><label for="cur">Currency</label><select id="cur"></select></div>
+  </div>
+</section>
+
+<section class="card noprint">
+  <h2>2. Role weights</h2>
+  <p class="note">A weight of 1 means one share per hour. Give a role 1.5 to earn 50% more per hour, or 0.5 for half.</p>
+  <div class="roles" id="roles"></div>
+  <div class="actions"><button id="addRole">+ Add role</button></div>
+</section>
+
+<section class="card noprint">
+  <h2>3. Who worked</h2>
+  <div id="staff"></div>
+  <div class="actions"><button id="addStaff">+ Add person</button></div>
+</section>
+
+<section class="card" id="result">
+  <h2 id="resTitle">Breakdown</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th class="n">Hours</th><th class="n">Share</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="n" id="totHours"></td><td class="n" id="totAmt"></td></tr></tfoot>
+  </table>
+  <p class="note" id="msg"></p>
+  <div class="actions noprint">
+    <button class="primary" id="print">Print</button>
+    <button id="copy">Copy as text</button>
+    <button id="csv">Download CSV</button>
+    <button id="reset">Start over</button>
+  </div>
+</section>
+
+<section class="card noprint" id="fb">
+  <h2>Help make this better</h2>
+  <p class="note" style="margin-top:0">One tap, anonymous. We only count the button you press.</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="useful">👍 Useful</button>
+    <button data-fb="not-useful">👎 Not for me</button>
+  </div>
+  <p class="note">What would you want next?</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="want-weekly">Weekly totals across shifts</button>
+    <button data-fb="want-share">Send each person their share</button>
+    <button data-fb="want-sales">Split by sales, not hours</button>
+    <button data-fb="want-saved-teams">Save several staff lists</button>
+  </div>
+  <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
+</section>

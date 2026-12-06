@@ -1,0 +1,44 @@
+{
+  "slug": "tip-pool-by-hours-calculator",
+  "updated": "2026-12-06",
+  "title": "Tip Pool Calculator by Hours Worked – split tips per hour",
+  "description": "Split pooled tips by hours worked so everyone earns the same per hour. Enter the tips and each person's hours to get exact shares. Free, no sign-up.",
+  "h1": "Tip pool calculator by hours worked",
+  "sub": "Everyone earns the same amount per hour from the pool. Enter the tips and each person's hours.",
+  "intro": [
+    "All roles start at weight 1, so the split is purely by hours. If some roles should earn more or less per hour, change their weight."
+  ],
+  "preset": {
+    "roles": [
+      {
+        "name": "Staff",
+        "weight": 1
+      }
+    ],
+    "staffRoles": [
+      "Staff",
+      "Staff",
+      "Staff"
+    ]
+  },
+  "sections": [
+    {
+      "h": "The formula",
+      "html": "<p>Tips per hour = total tips ÷ total hours. Each person's share = their hours × tips per hour.</p><p>Example: $500 in tips. Alex works 8 hours, Bea 6 and Cy 6, so 20 hours in total and $25 an hour. Alex gets $200 and Bea and Cy get $150 each.</p>"
+    },
+    {
+      "h": "What happens to leftover cents",
+      "html": "<p>Splitting $100 three ways gives $33.333… each. Tip Split hands out whole cents and gives the extra cent to whoever has the largest remainder, so here it's $33.34, $33.33 and $33.33. The shares always add up to exactly the total.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I calculate tips by hours worked?",
+      "a": "Add up everyone's hours, divide the total tips by that number to get the tips per hour, then multiply by each person's hours."
+    },
+    {
+      "q": "Can I split weekly tips instead of one shift?",
+      "a": "Yes. Enter the week's total tips and each person's hours for the week."
+    }
+  ]
+}

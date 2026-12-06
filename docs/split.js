@@ -21,6 +21,25 @@
     const n = Number(String(v).replace(/[^0-9.\-]/g, ''));
     return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
   }
-  const api = { split, toCents };
+  // Add up saved shifts per person between two dates (YYYY-MM-DD, inclusive; empty = no limit).
+  // shifts: [{date, people:[{name, hours, cents}]}]. Names match after trimming, ignoring case.
+  // Returns [{name, hours, cents, shifts}] sorted by name.
+  function totals(shifts, from, to) {
+    const by = new Map();
+    (shifts || []).forEach(sh => {
+      if ((from && sh.date < from) || (to && sh.date > to)) return;
+      (sh.people || []).forEach(p => {
+        const name = String(p.name || '').trim();
+        const hours = Number(p.hours) || 0, cents = Math.round(Number(p.cents) || 0);
+        if (!name || (!hours && !cents)) return;
+        const key = name.toLowerCase();
+        const t = by.get(key) || { name, hours: 0, cents: 0, shifts: 0 };
+        t.hours = Math.round((t.hours + hours) * 100) / 100; t.cents += cents; t.shifts++;
+        by.set(key, t);
+      });
+    });
+    return [...by.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }
+  const api = { split, toCents, totals };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.TipSplit = api;
 })(this);

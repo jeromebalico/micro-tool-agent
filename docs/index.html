@@ -3,40 +3,66 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tip Split – fair tip pooling in seconds</title>
-<meta name="description" content="Free tip-split calculator for restaurants, cafés and salons. Split tips by hours and role, print or share the breakdown. No login, nothing leaves your browser.">
-<style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1c1c1a;--muted:#6b6b66;--line:#e3e3de;--accent:#0f7b5f;--accent-ink:#fff;--warn:#8a5a00}
-@media (prefers-color-scheme:dark){:root{--bg:#141413;--card:#1e1e1c;--ink:#ecece8;--muted:#a3a39c;--line:#33332f;--accent:#3fbf98;--accent-ink:#0b1a15;--warn:#e0b25a}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:760px;margin:0 auto;padding:24px 16px 48px}
-h1{font-size:1.75rem;margin:0 0 4px}
-.sub{color:var(--muted);margin:0 0 24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
-h2{font-size:1rem;margin:0 0 12px}
-label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
-input,select{width:100%;font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.row{display:grid;grid-template-columns:2fr 1.4fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:8px}
-.money{display:grid;grid-template-columns:1fr 1fr 110px;gap:8px}
-button{font:inherit;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:8px 12px;cursor:pointer}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-button.x{padding:8px 10px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-table{width:100%;border-collapse:collapse}
-th,td{text-align:left;padding:8px 4px;border-bottom:1px solid var(--line)}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-tfoot td{font-weight:600;border-bottom:0}
-.roles{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
-.note{font-size:.85rem;color:var(--muted)}
-.warn{color:var(--warn)}
-#fb .actions button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-a{color:var(--accent)}
-footer{font-size:.8rem;color:var(--muted);margin-top:24px}
-@media (max-width:560px){.row{grid-template-columns:1fr 80px auto;padding-bottom:8px;border-bottom:1px solid var(--line)}.row .wt{display:none}.row .name{grid-column:1/-1}.money{grid-template-columns:1fr 1fr}.money .cur{grid-column:1/-1}}
-@media print{body{background:#fff;color:#000}.noprint{display:none!important}.card{border:0;padding:0}}
-</style>
+<title>Tip Split – free tip pool calculator by hours and role</title>
+<meta name="description" content="Free tip pool calculator for restaurants, bars, cafés and salons. Split tips by hours and role, then print or share the breakdown. No sign-up.">
+<link rel="canonical" href="https://jeromebalico.github.io/micro-tool-agent/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tip Split">
+<meta property="og:title" content="Tip Split – free tip pool calculator by hours and role">
+<meta property="og:description" content="Free tip pool calculator for restaurants, bars, cafés and salons. Split tips by hours and role, then print or share the breakdown. No sign-up.">
+<meta property="og:url" content="https://jeromebalico.github.io/micro-tool-agent/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Tip Split",
+   "url": "https://jeromebalico.github.io/micro-tool-agent/",
+   "description": "Free tip pool calculator for restaurants, bars, cafés and salons. Split tips by hours and role, then print or share the breakdown. No sign-up.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is Tip Split free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. The calculator is free, needs no account and works on any phone or computer."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where is my staff list stored?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Only in your own browser on this device. Nothing you type is sent to us."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this make my tip pool legal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Tip Split only does the math. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the US Department of Labor fact sheet on tipped employees). Check your local rules before you set up a pool."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <script data-goatcounter="https://jbtipsplit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -101,6 +127,39 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
   <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
 </section>
 
+<section class="card noprint pro-cta">
+  <h2>Need this every shift?</h2>
+  <p class="note" style="margin-top:0">Tip Split Pro saves several staff lists, logs each shift and adds up every person's tips for the week or month. Works offline.</p>
+  <div class="actions" style="margin-top:0"><a class="btn" href="pro/">See Tip Split Pro</a></div>
+</section>
+
+<section class="card prose">
+  <h2>How Tip Split works</h2>
+  <p>Give each role a weight, enter everyone's hours and the shift's cash and card tips. Each person earns <em>hours × role weight</em> points, and the tips are shared out by points. The shares always add up to the exact total: leftover cents go to the people with the largest remainders.</p><p>Example: $600 in tips. A server works 6 hours at weight 1 (6 points), a bartender 5 hours at 1.2 (6 points) and a busser 6 hours at 0.5 (3 points). That's 15 points, or $40 a point, so they get $240, $240 and $120.</p>
+</section>
+
+<section class="card prose" id="faq">
+  <h2>Questions</h2>
+  <h3>Is Tip Split free?</h3>
+  <p>Yes. The calculator is free, needs no account and works on any phone or computer.</p>
+  <h3>Where is my staff list stored?</h3>
+  <p>Only in your own browser on this device. Nothing you type is sent to us.</p>
+  <h3>Does this make my tip pool legal?</h3>
+  <p>No. Tip Split only does the math. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa" rel="noopener">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</p>
+</section>
+
+<nav class="card noprint related">
+  <h2>More tip calculators and guides</h2>
+  <ul>
+    <li><a href="bartender-tip-out-calculator/">Bartender tip out calculator</a></li>
+    <li><a href="coffee-shop-tip-jar-calculator/">Coffee shop tip jar calculator</a></li>
+    <li><a href="how-to-split-tips/">How to split tips fairly</a></li>
+    <li><a href="restaurant-tip-pool-calculator/">Restaurant tip pool calculator</a></li>
+    <li><a href="salon-tip-split-calculator/">Salon tip split calculator</a></li>
+    <li><a href="tip-pool-by-hours-calculator/">Tip pool calculator by hours worked</a></li>
+  </ul>
+</nav>
+
 <footer>
   <p><strong>This tool only does the math.</strong> Tip pooling rules depend on your local labor laws (for example, who may join a pool and whether managers can share). Check them yourself. This is not legal or payroll advice.</p>
   <p>Your staff list is saved only in this browser. We count anonymous visits (no cookies, no names or amounts) to see if the tool is useful.</p>
@@ -108,125 +167,6 @@ footer{font-size:.8rem;color:var(--muted);margin-top:24px}
 </main>
 
 <script src="split.js"></script>
-<script>
-(function(){
-  const $ = id => document.getElementById(id);
-  const KEY = 'tipsplit.v1';
-  const CURRENCIES = [['USD','$'],['EUR','€'],['GBP','£'],['PHP','₱'],['CAD','$'],['AUD','$'],['SGD','$'],['INR','₹'],['JPY','¥']];
-  const blank = () => ({cash:'',card:'',cur:'USD',
-    roles:[{name:'Server',weight:1},{name:'Bartender',weight:1},{name:'Busser',weight:0.5},{name:'Kitchen',weight:0.5}],
-    staff:[{name:'',role:'Server',hours:''},{name:'',role:'Server',hours:''},{name:'',role:'Busser',hours:''}]});
-  let s;
-  try { s = JSON.parse(localStorage.getItem(KEY)) || blank(); } catch (e) { s = blank(); }
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
-
-  CURRENCIES.forEach(([c]) => { const o = document.createElement('option'); o.value = o.textContent = c; $('cur').appendChild(o); });
-  const fmt = cents => {
-    const dec = s.cur === 'JPY' ? 0 : 2;
-    try { return new Intl.NumberFormat(undefined,{style:'currency',currency:s.cur,minimumFractionDigits:dec}).format(cents/100); }
-    catch (e) { return (cents/100).toFixed(dec); }
-  };
-  const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.assign(e, attrs || {}); (kids||[]).forEach(k => e.appendChild(k)); return e; };
-  const field = (label, input) => el('div', {}, [el('label', {textContent: label}), input]);
-
-  function drawRoles(){
-    const box = $('roles'); box.innerHTML = '';
-    s.roles.forEach((r, i) => {
-      const name = el('input', {value: r.name, 'aria-label':'Role name'});
-      name.oninput = () => { const old = r.name; r.name = name.value; s.staff.forEach(p => { if (p.role === old) p.role = r.name; }); drawStaff(); calc(); };
-      const w = el('input', {value: r.weight, inputmode:'decimal', 'aria-label': 'Weight'});
-      w.oninput = () => { r.weight = w.value; calc(); };
-      const x = el('button', {className:'x', textContent:'×', title:'Remove role'});
-      x.onclick = () => { s.roles.splice(i,1); drawRoles(); drawStaff(); calc(); };
-      box.appendChild(el('div', {}, [el('div', {style:'display:grid;grid-template-columns:1fr 64px auto;gap:6px'}, [name, w, x])]));
-    });
-  }
-  function drawStaff(){
-    const box = $('staff'); box.innerHTML = '';
-    s.staff.forEach((p, i) => {
-      const name = el('input', {value: p.name, placeholder: 'Person ' + (i+1)}); name.oninput = () => { p.name = name.value; calc(); };
-      const role = el('select');
-      s.roles.forEach(r => role.appendChild(el('option', {value: r.name, textContent: r.name})));
-      if (!s.roles.some(r => r.name === p.role)) p.role = s.roles[0] ? s.roles[0].name : '';
-      role.value = p.role; role.onchange = () => { p.role = role.value; calc(); };
-      const hours = el('input', {value: p.hours, inputmode:'decimal', placeholder:'0'}); hours.oninput = () => { p.hours = hours.value; calc(); };
-      const weight = s.roles.find(r => r.name === p.role);
-      const x = el('button', {className:'x', textContent:'×', title:'Remove person'}); x.onclick = () => { s.staff.splice(i,1); drawStaff(); calc(); };
-      const row = el('div', {className:'row'}, [field('Name', name), field('Role', role), field('Hours', hours),
-        field('Weight', el('input', {value: weight ? weight.weight : '', disabled: true})), x]);
-      row.children[3].className = 'wt';
-      row.firstChild.className = 'name';
-      box.appendChild(row);
-    });
-  }
-
-  let last = [];
-  // Anonymous usage count: one 'calculated' event per page load, no names or amounts.
-  let counted = false, tries = 0;
-  function countUse(){
-    if (counted) return;
-    if (!(window.goatcounter && window.goatcounter.count)) { if (++tries < 5) setTimeout(countUse, 1500); return; }
-    counted = true;
-    window.goatcounter.count({path: 'calculated', title: 'Calculated a split', event: true});
-  }
-
-  function calc(){
-    const total = TipSplit.toCents(s.cash) + TipSplit.toCents(s.card);
-    const people = s.staff.map((p, i) => {
-      const r = s.roles.find(r => r.name === p.role);
-      return {name: p.name.trim() || ('Person ' + (i+1)), role: p.role, hours: Number(p.hours) || 0, weight: r ? Number(r.weight) || 0 : 0};
-    });
-    const shares = TipSplit.split(total, people);
-    last = people.map((p, i) => Object.assign({}, p, {cents: shares[i]}));
-    const body = $('rows'); body.innerHTML = '';
-    last.filter(p => p.hours > 0).forEach(p => {
-      const tr = el('tr'); [p.name, p.role].forEach(t => tr.appendChild(el('td', {textContent: t})));
-      tr.appendChild(el('td', {className:'n', textContent: p.hours}));
-      tr.appendChild(el('td', {className:'n', textContent: fmt(p.cents)}));
-      body.appendChild(tr);
-    });
-    const hrs = last.reduce((a, p) => a + p.hours, 0);
-    $('totHours').textContent = hrs ? Math.round(hrs*100)/100 : '';
-    $('totAmt').textContent = fmt(shares.reduce((a, b) => a + b, 0));
-    $('resTitle').textContent = 'Breakdown · ' + new Date().toLocaleDateString();
-    const msg = $('msg');
-    if (!total) { msg.textContent = 'Enter the tip total above to see each share.'; msg.className = 'note'; }
-    else if (!hrs) { msg.textContent = 'Add hours for at least one person.'; msg.className = 'note'; }
-    else if (last.some(p => p.hours > 0 && !p.weight)) { msg.textContent = 'Someone has hours but a role weight of 0, so they get nothing. Check the weights.'; msg.className = 'note warn'; }
-    else { msg.textContent = 'Shares add up exactly to the total. Rounding cents go to the people with the largest remainders.'; msg.className = 'note'; countUse(); }
-    save();
-  }
-
-  function asText(){
-    return [$('resTitle').textContent, ...last.filter(p => p.hours > 0).map(p => `${p.name} (${p.role}, ${p.hours}h): ${fmt(p.cents)}`), 'Total: ' + $('totAmt').textContent].join('\n');
-  }
-
-  ['cash','card'].forEach(k => { $(k).value = s[k]; $(k).oninput = () => { s[k] = $(k).value; calc(); }; });
-  $('cur').value = s.cur; $('cur').onchange = () => { s.cur = $('cur').value; calc(); };
-  $('addRole').onclick = () => { s.roles.push({name:'Role ' + (s.roles.length+1), weight:1}); drawRoles(); drawStaff(); calc(); };
-  $('addStaff').onclick = () => { s.staff.push({name:'', role: s.roles[0] ? s.roles[0].name : '', hours:''}); drawStaff(); calc(); };
-  document.querySelectorAll('#fb button').forEach(b => b.onclick = () => {
-    if (b.getAttribute('aria-pressed') === 'true') return;
-    b.setAttribute('aria-pressed', 'true');
-    if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({path: 'feedback-' + b.dataset.fb, title: 'Feedback: ' + b.textContent, event: true});
-    $('fbMsg').firstChild.textContent = 'Thanks, noted. Something else? ';
-  });
-  $('print').onclick = () => window.print();
-  $('copy').onclick = async () => {
-    try { await navigator.clipboard.writeText(asText()); $('copy').textContent = 'Copied'; }
-    catch (e) { $('copy').textContent = 'Copy failed'; }
-    setTimeout(() => $('copy').textContent = 'Copy as text', 1500);
-  };
-  $('csv').onclick = () => {
-    const q = v => '"' + String(v).replace(/"/g,'""') + '"';
-    const lines = [['Name','Role','Hours','Share'].join(','), ...last.filter(p => p.hours > 0).map(p => [q(p.name), q(p.role), p.hours, (p.cents/100).toFixed(2)].join(','))];
-    const a = el('a', {href: URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/csv'})), download: 'tip-split-' + new Date().toISOString().slice(0,10) + '.csv'});
-    document.body.appendChild(a); a.click(); a.remove();
-  };
-  $('reset').onclick = () => { const keep = s.roles; s = blank(); s.roles = keep; s.staff.forEach(p => p.role = keep[0] ? keep[0].name : ''); ['cash','card'].forEach(k => $(k).value = ''); drawRoles(); drawStaff(); calc(); };
-
-  drawRoles(); drawStaff(); calc();
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>

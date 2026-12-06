@@ -1,0 +1,56 @@
+{
+  "slug": "bartender-tip-out-calculator",
+  "updated": "2026-12-06",
+  "title": "Bartender Tip Out Calculator – split bar tips fairly",
+  "description": "Split bar tips between bartenders and barbacks by hours and role, or work out a server tip-out to the bar. Free tip calculator, no sign-up.",
+  "h1": "Bartender tip out calculator",
+  "sub": "Split the bar's tips between bartenders and barbacks by hours, or check a server's tip-out to the bar.",
+  "intro": [
+    "The calculator below pools the bar's tips and shares them by hours and role weight. Further down you'll find how a percentage tip-out from servers works."
+  ],
+  "preset": {
+    "roles": [
+      {
+        "name": "Bartender",
+        "weight": 1
+      },
+      {
+        "name": "Barback",
+        "weight": 0.5
+      },
+      {
+        "name": "Bar server",
+        "weight": 0.75
+      }
+    ],
+    "staffRoles": [
+      "Bartender",
+      "Bartender",
+      "Barback"
+    ]
+  },
+  "sections": [
+    {
+      "h": "Worked example: splitting $900 at the bar",
+      "html": "<p>Two bartenders work 7 hours each at weight 1 (14 points). A barback works 8 hours at weight 0.5 (4 points). That's 18 points, or $50 a point: each bartender gets $350 and the barback gets $200.</p>"
+    },
+    {
+      "h": "How a server tip-out to the bar works",
+      "html": "<p>In some restaurants, servers pass part of their tips to the bar for the drinks the bar made for their tables. It's usually a percentage of the server's sales or of their tips. For example, a 2% tip-out on $1,500 of sales is $30.</p><p>Once the bar has collected its tip-outs, add them to the bar's own tips in the calculator above and split the total between the bar team.</p>"
+    },
+    {
+      "h": "Fair-split tips for bar teams",
+      "html": "<ul><li>Write down the tip-out percentage and the role weights, and share them with the team.</li><li>Print or copy the breakdown at the end of each shift, so everyone can check it.</li><li>Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</li></ul>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much should a barback get from the tips?",
+      "a": "It's up to the team and local rules. A common approach is a lower weight per hour than bartenders, such as 0.5. Try a few weights above and see what each one means in dollars."
+    },
+    {
+      "q": "What is a tip-out?",
+      "a": "A tip-out is part of one employee's tips passed to colleagues who helped serve the guest, such as the bar, bussers or food runners."
+    }
+  ]
+}

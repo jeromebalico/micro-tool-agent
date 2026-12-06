@@ -28,3 +28,18 @@ test('toCents parses money', () => {
   assert.strictEqual(toCents('abc'), 0);
   assert.strictEqual(toCents('-5'), 0);
 });
+
+const { totals } = require('../docs/split.js');
+test('totals add up shifts per person within the date range', () => {
+  const shifts = [
+    { date: '2026-12-01', people: [{ name: 'Ana', hours: 6, cents: 12000 }, { name: 'Ben', hours: 4, cents: 8000 }] },
+    { date: '2026-12-03', people: [{ name: ' ana ', hours: 5.5, cents: 10050 }, { name: 'Ben', hours: 0, cents: 0 }] },
+    { date: '2026-12-09', people: [{ name: 'Ana', hours: 8, cents: 99999 }] },
+  ];
+  assert.deepStrictEqual(totals(shifts, '2026-12-01', '2026-12-07'), [
+    { name: 'Ana', hours: 11.5, cents: 22050, shifts: 2 },
+    { name: 'Ben', hours: 4, cents: 8000, shifts: 1 },
+  ]);
+  assert.strictEqual(totals(shifts).find(t => t.name === 'Ana').cents, 122049);
+  assert.deepStrictEqual(totals([], '', ''), []);
+});

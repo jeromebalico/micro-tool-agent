@@ -1,0 +1,49 @@
+{
+  "slug": "coffee-shop-tip-jar-calculator",
+  "updated": "2026-12-06",
+  "title": "Coffee Shop Tip Jar Calculator – split café tips by hours",
+  "description": "Split a café or coffee shop tip jar between baristas by hours worked, for one shift or a whole week. Free tip calculator, no sign-up, prints cleanly.",
+  "h1": "Coffee shop tip jar calculator",
+  "sub": "Split the café tip jar and card tips between baristas by hours worked, for a shift or a whole week.",
+  "intro": [
+    "Count the tip jar, add the card tips for the same period and enter each barista's hours. Tip Split shows what each person gets, down to the cent."
+  ],
+  "preset": {
+    "roles": [
+      {
+        "name": "Barista",
+        "weight": 1
+      },
+      {
+        "name": "Shift lead",
+        "weight": 1
+      }
+    ],
+    "staffRoles": [
+      "Barista",
+      "Barista",
+      "Barista",
+      "Shift lead"
+    ]
+  },
+  "sections": [
+    {
+      "h": "Worked example: a $420 week",
+      "html": "<p>Four baristas work 20, 15, 25 and 10 hours: 70 hours in total, or $6 an hour. They get $120, $90, $150 and $60.</p>"
+    },
+    {
+      "h": "Tips for splitting a tip jar",
+      "html": "<ul><li>Count the jar with two people present and write the total down.</li><li>Use the hours from your schedule or time clock, so nobody has to remember.</li><li>Print or share the breakdown so everyone can check their share.</li><li>Whether shift leads can share in the jar depends on local rules and their duties. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</li></ul>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do baristas split tips?",
+      "a": "Most cafés split the jar by hours worked, so each barista gets the same amount per hour. Some give trainees or other roles a different weight."
+    },
+    {
+      "q": "How often should we split the tip jar?",
+      "a": "Daily or weekly both work. For weekly splits, enter the week's total and each person's weekly hours."
+    }
+  ]
+}

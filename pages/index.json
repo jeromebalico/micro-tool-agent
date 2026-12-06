@@ -1,0 +1,28 @@
+{
+  "slug": "",
+  "updated": "2026-12-06",
+  "title": "Tip Split – free tip pool calculator by hours and role",
+  "description": "Free tip pool calculator for restaurants, bars, cafés and salons. Split tips by hours and role, then print or share the breakdown. No sign-up.",
+  "h1": "Tip Split",
+  "sub": "Split a shift's tips fairly by hours and role. No sign-up, and nothing leaves your browser.",
+  "sections": [
+    {
+      "h": "How Tip Split works",
+      "html": "<p>Give each role a weight, enter everyone's hours and the shift's cash and card tips. Each person earns <em>hours × role weight</em> points, and the tips are shared out by points. The shares always add up to the exact total: leftover cents go to the people with the largest remainders.</p><p>Example: $600 in tips. A server works 6 hours at weight 1 (6 points), a bartender 5 hours at 1.2 (6 points) and a busser 6 hours at 0.5 (3 points). That's 15 points, or $40 a point, so they get $240, $240 and $120.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Tip Split free?",
+      "a": "Yes. The calculator is free, needs no account and works on any phone or computer."
+    },
+    {
+      "q": "Where is my staff list stored?",
+      "a": "Only in your own browser on this device. Nothing you type is sent to us."
+    },
+    {
+      "q": "Does this make my tip pool legal?",
+      "a": "No. Tip Split only does the math. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href=\"https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa\" rel=\"noopener\">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Split Tips Fairly: 5 Methods with Examples</title>
+<meta name="description" content="Five common ways to split tips (equal, by hours, by points, tip-out and by sales) with worked examples and a free calculator to do the math.">
+<link rel="canonical" href="https://jeromebalico.github.io/micro-tool-agent/how-to-split-tips/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tip Split">
+<meta property="og:title" content="How to Split Tips Fairly: 5 Methods with Examples">
+<meta property="og:description" content="Five common ways to split tips (equal, by hours, by points, tip-out and by sales) with worked examples and a free calculator to do the math.">
+<meta property="og:url" content="https://jeromebalico.github.io/micro-tool-agent/how-to-split-tips/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Tip Split",
+   "url": "https://jeromebalico.github.io/micro-tool-agent/how-to-split-tips/",
+   "description": "Five common ways to split tips (equal, by hours, by points, tip-out and by sales) with worked examples and a free calculator to do the math.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the fairest way to split tips?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most teams find a split by hours, or by hours times a role weight, the fairest, because it rewards time worked and accounts for different roles. What matters most is that the team agrees on it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is a tip pool?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "A tip pool collects tips from several employees and shares them out by an agreed rule, such as hours worked."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tip Split",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to split tips fairly",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/how-to-split-tips/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script data-goatcounter="https://jbtipsplit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<header class="noprint">
+  <nav class="crumbs"><a href="../">Tip Split</a> › How to split tips fairly</nav>
+  <h1>How to split tips fairly</h1>
+  <p class="sub">Five common methods, with worked examples. Use the calculator for the math.</p>
+  <p class="intro">There's no single right way to split tips. The best method is one your team agrees on, writes down and applies the same way every shift. Here are the usual options.</p>
+</header>
+
+<section class="card noprint">
+  <h2>1. Tips for this shift</h2>
+  <div class="money">
+    <div><label for="cash">Cash tips</label><input id="cash" inputmode="decimal" placeholder="0.00"></div>
+    <div><label for="card">Card tips</label><input id="card" inputmode="decimal" placeholder="0.00"></div>
+    <div class="cur"><label for="cur">Currency</label><select id="cur"></select></div>
+  </div>
+</section>
+
+<section class="card noprint">
+  <h2>2. Role weights</h2>
+  <p class="note">A weight of 1 means one share per hour. Give a role 1.5 to earn 50% more per hour, or 0.5 for half.</p>
+  <div class="roles" id="roles"></div>
+  <div class="actions"><button id="addRole">+ Add role</button></div>
+</section>
+
+<section class="card noprint">
+  <h2>3. Who worked</h2>
+  <div id="staff"></div>
+  <div class="actions"><button id="addStaff">+ Add person</button></div>
+</section>
+
+<section class="card" id="result">
+  <h2 id="resTitle">Breakdown</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th class="n">Hours</th><th class="n">Share</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="n" id="totHours"></td><td class="n" id="totAmt"></td></tr></tfoot>
+  </table>
+  <p class="note" id="msg"></p>
+  <div class="actions noprint">
+    <button class="primary" id="print">Print</button>
+    <button id="copy">Copy as text</button>
+    <button id="csv">Download CSV</button>
+    <button id="reset">Start over</button>
+  </div>
+</section>
+
+<section class="card noprint" id="fb">
+  <h2>Help make this better</h2>
+  <p class="note" style="margin-top:0">One tap, anonymous. We only count the button you press.</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="useful">👍 Useful</button>
+    <button data-fb="not-useful">👎 Not for me</button>
+  </div>
+  <p class="note">What would you want next?</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="want-weekly">Weekly totals across shifts</button>
+    <button data-fb="want-share">Send each person their share</button>
+    <button data-fb="want-sales">Split by sales, not hours</button>
+    <button data-fb="want-saved-teams">Save several staff lists</button>
+  </div>
+  <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
+</section>
+
+<section class="card noprint pro-cta">
+  <h2>Need this every shift?</h2>
+  <p class="note" style="margin-top:0">Tip Split Pro saves several staff lists, logs each shift and adds up every person's tips for the week or month. Works offline.</p>
+  <div class="actions" style="margin-top:0"><a class="btn" href="../pro/">See Tip Split Pro</a></div>
+</section>
+
+<section class="card prose">
+  <h2>1. Split equally</h2>
+  <p>Total tips ÷ number of people. Simple, but unfair when people work very different hours. Use it when everyone works the same shift. In the calculator, give everyone the same hours.</p>
+</section>
+
+<section class="card prose">
+  <h2>2. Split by hours worked</h2>
+  <p>Everyone earns the same per hour. $500 over 20 total hours is $25 an hour, so someone working 8 hours gets $200. In the calculator, set every role's weight to 1.</p>
+</section>
+
+<section class="card prose">
+  <h2>3. Split by points (hours × role weight)</h2>
+  <p>Each role gets a weight, such as servers 1 and bussers 0.5, and each person earns hours × weight points. Tips are shared by points. This is the method Tip Split uses by default, and it suits teams where some roles collect more of the tips.</p>
+</section>
+
+<section class="card prose">
+  <h2>4. Tip-outs</h2>
+  <p>Each tipped employee passes a set percentage of their sales or tips to support staff, such as 2% of sales to the bar. It's quick per person, but harder to check across the team.</p>
+</section>
+
+<section class="card prose">
+  <h2>5. Split by sales</h2>
+  <p>Each person's share follows the sales they rang up. It rewards top sellers but can leave support staff behind, so it's often combined with a tip-out.</p>
+</section>
+
+<section class="card prose">
+  <h2>Whatever you choose</h2>
+  <ul><li>Write the method and the weights down, and share them with the team.</li><li>Show everyone the breakdown each shift.</li><li>Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa" rel="noopener">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</li></ul>
+</section>
+
+<section class="card prose" id="faq">
+  <h2>Questions</h2>
+  <h3>What is the fairest way to split tips?</h3>
+  <p>Most teams find a split by hours, or by hours times a role weight, the fairest, because it rewards time worked and accounts for different roles. What matters most is that the team agrees on it.</p>
+  <h3>What is a tip pool?</h3>
+  <p>A tip pool collects tips from several employees and shares them out by an agreed rule, such as hours worked.</p>
+</section>
+
+<nav class="card noprint related">
+  <h2>More tip calculators and guides</h2>
+  <ul>
+    <li><a href="../">Free tip split calculator</a></li>
+    <li><a href="../bartender-tip-out-calculator/">Bartender tip out calculator</a></li>
+    <li><a href="../coffee-shop-tip-jar-calculator/">Coffee shop tip jar calculator</a></li>
+    <li><a href="../restaurant-tip-pool-calculator/">Restaurant tip pool calculator</a></li>
+    <li><a href="../salon-tip-split-calculator/">Salon tip split calculator</a></li>
+    <li><a href="../tip-pool-by-hours-calculator/">Tip pool calculator by hours worked</a></li>
+  </ul>
+</nav>
+
+<footer>
+  <p><strong>This tool only does the math.</strong> Tip pooling rules depend on your local labor laws (for example, who may join a pool and whether managers can share). Check them yourself. This is not legal or payroll advice.</p>
+  <p>Your staff list is saved only in this browser. We count anonymous visits (no cookies, no names or amounts) to see if the tool is useful.</p>
+</footer>
+</main>
+
+<script src="../split.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

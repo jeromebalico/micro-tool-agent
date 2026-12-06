@@ -73,7 +73,7 @@ The answer works without the link, which is what keeps this from reading as spam
 4. **Post, one at a time,** using the drafts above. Start with 2 draft A replies and 1 draft C message in week 1. Add the post to the log.
 5. **Directory listings** on AlternativeTo and SaaSHub need a sign-up with your account. Optional, do them in week 2.
 
-No payment setup is needed for this phase. The paid unlock (Lemon Squeezy, Payhip or Gumroad) waits for the "Go" decision.
+Update 2026-12-06: the Pro download and its page are built (see README, "Owner checklist"). Lemon Squeezy stopped taking new sellers in 2026, so the store is Payhip. Until the store link is set, the Pro page counts "I want this" taps (`pro-interest`), which feeds the go/stop decision. Search pages (no social account needed) are now the main channel; Reddit and Facebook are optional extras.
 
 ## Sources
 - GoatCounter (free for reasonable use, no cookies): https://goatcounter.com/

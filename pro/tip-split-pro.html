@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Split Pro</title>
+<style>
+/*INLINE:docs/style.css*/
+nav.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
+nav.tabs button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:8px}
+.line{display:grid;grid-template-columns:2fr 1.4fr 1fr auto;gap:8px;align-items:center;margin-bottom:6px}
+.blank td{height:34px}
+.hide{display:none!important}
+details{border-bottom:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<header class="noprint">
+  <h1>Tip Split Pro</h1>
+  <p class="sub">Saved teams, a shift log and totals per person. Everything stays in this browser on this computer.</p>
+</header>
+<nav class="tabs noprint" id="tabs">
+  <button data-v="shift">Today's shift</button>
+  <button data-v="totals">Totals</button>
+  <button data-v="log">Shift log</button>
+  <button data-v="teams">Teams</button>
+  <button data-v="more">Backup &amp; print</button>
+</nav>
+
+<div id="v-shift">
+  <section class="card noprint">
+    <div class="grid2">
+      <div><label for="sDate">Date</label><input id="sDate" type="date"></div>
+      <div><label for="sTeam">Team</label><select id="sTeam"></select></div>
+      <div><label for="sCash">Cash tips</label><input id="sCash" inputmode="decimal" placeholder="0.00"></div>
+      <div><label for="sCard">Card tips</label><input id="sCard" inputmode="decimal" placeholder="0.00"></div>
+    </div>
+    <h2>Hours</h2>
+    <div id="sPeople"></div>
+    <div class="actions"><button id="sAdd">+ Someone else worked</button></div>
+  </section>
+  <section class="card">
+    <h2 id="sTitle">Breakdown</h2>
+    <table><thead><tr><th>Name</th><th>Role</th><th class="n">Hours</th><th class="n">Share</th></tr></thead>
+      <tbody id="sRows"></tbody><tfoot><tr><td colspan="2">Total</td><td class="n" id="sHrs"></td><td class="n" id="sTot"></td></tr></tfoot></table>
+    <p class="note" id="sMsg"></p>
+    <div class="actions noprint"><button class="primary" id="sSave">Save shift to log</button><button id="sPrint">Print</button></div>
+  </section>
+</div>
+
+<div id="v-totals" class="hide">
+  <section class="card noprint">
+    <div class="grid2">
+      <div><label for="tFrom">From</label><input id="tFrom" type="date"></div>
+      <div><label for="tTo">To</label><input id="tTo" type="date"></div>
+    </div>
+    <div class="actions" style="margin-top:0"><button data-r="week">This week</button><button data-r="lastweek">Last week</button><button data-r="month">This month</button><button data-r="lastmonth">Last month</button></div>
+  </section>
+  <section class="card">
+    <h2 id="tTitle">Totals</h2>
+    <table><thead><tr><th>Name</th><th class="n">Shifts</th><th class="n">Hours</th><th class="n">Tips</th></tr></thead>
+      <tbody id="tRows"></tbody><tfoot><tr><td>Total</td><td></td><td class="n" id="tHrs"></td><td class="n" id="tTot"></td></tr></tfoot></table>
+    <div class="actions noprint"><button class="primary" id="tPrint">Print</button><button id="tCsv">Download CSV</button></div>
+  </section>
+</div>
+
+<div id="v-log" class="hide"><section class="card"><h2>Saved shifts</h2><div id="lList"></div></section></div>
+
+<div id="v-teams" class="hide">
+  <section class="card">
+    <div class="grid2">
+      <div><label for="mTeam">Team</label><select id="mTeam"></select></div>
+      <div><label for="mName">Team name</label><input id="mName"></div>
+    </div>
+    <div class="actions" style="margin-top:0"><button id="mNew">+ New team</button><button id="mCopy">Duplicate</button><button id="mDel">Delete team</button></div>
+  </section>
+  <section class="card"><h2>Roles and weights</h2><p class="note">Weight 1 = one share per hour. 0.5 = half.</p><div id="mRoles"></div><div class="actions"><button id="mAddRole">+ Add role</button></div></section>
+  <section class="card"><h2>Staff</h2><div id="mStaff"></div><div class="actions"><button id="mAddStaff">+ Add person</button></div></section>
+</div>
+
+<div id="v-more" class="hide">
+  <section class="card noprint">
+    <h2>Backup</h2>
+    <p class="note">Your data lives in this browser only. Download a backup now and then, and use it to move to another computer.</p>
+    <div class="actions" style="margin-top:0"><button class="primary" id="bSave">Download backup</button><label class="btn" style="margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer;color:inherit">Restore from backup<input id="bLoad" type="file" accept=".json,application/json" class="hide"></label></div>
+    <p class="note" id="bMsg"></p>
+    <h2>Currency</h2><select id="bCur" style="max-width:160px"></select>
+  </section>
+  <section class="card">
+    <h2 class="noprint">Blank tip-out sheet</h2>
+    <div class="actions noprint" style="margin-top:0"><button id="pBlank">Print blank sheet</button></div>
+    <div id="blank" class="hide"></div>
+  </section>
+</div>
+<footer><p>Tip Split Pro only does the math and keeps records. Tip pooling rules depend on your local labor laws. This is not legal or payroll advice.</p></footer>
+</main>
+<script>
+/*INLINE:docs/split.js*/
+</script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const KEY = 'tipsplit.pro.v1';
+  const uid = () => Math.random().toString(36).slice(2, 10);
+  const iso = d => new Date(d.getTime() - d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const today = () => iso(new Date());
+  const newTeam = name => ({id: uid(), name, roles:[{name:'Server',weight:1},{name:'Bartender',weight:1},{name:'Busser',weight:0.5},{name:'Kitchen',weight:0.5}], staff:[{name:'',role:'Server'},{name:'',role:'Server'},{name:'',role:'Busser'}]});
+  let s;
+  try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  if (!s || !Array.isArray(s.teams) || !s.teams.length) {
+    s = {v:1, cur:'USD', teams:[newTeam('My team')], shifts:[]};
+    try { // bring over the staff list from the free calculator if it was used in this browser
+      const free = JSON.parse(localStorage.getItem('tipsplit.v1'));
+      if (free && free.roles) { s.teams[0].roles = free.roles; s.teams[0].staff = free.staff.map(p => ({name:p.name, role:p.role})); s.cur = free.cur || 'USD'; }
+    } catch (e) {}
+  }
+  s.team = s.team || s.teams[0].id;
+  let draft = null; // today's shift being edited: {date, teamId, cash, card, people:[{name, role, hours}]}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { alertMsg('Could not save. Is this browser in private mode?'); } };
+  const alertMsg = t => { $('sMsg').textContent = t; $('sMsg').className = 'note warn'; };
+  const team = id => s.teams.find(t => t.id === id) || s.teams[0];
+  const fmt = cents => { const dec = s.cur === 'JPY' ? 0 : 2; try { return new Intl.NumberFormat(undefined,{style:'currency',currency:s.cur,minimumFractionDigits:dec}).format(cents/100); } catch (e) { return (cents/100).toFixed(dec); } };
+  const el = (tag, attrs, kids) => { const e = document.createElement(tag); Object.assign(e, attrs || {}); (kids||[]).forEach(k => e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k)); return e; };
+  const td = (t, n) => el('td', {className: n ? 'n' : '', textContent: t});
+  const download = (name, text, type) => { const a = el('a', {href: URL.createObjectURL(new Blob([text], {type})), download: name}); document.body.appendChild(a); a.click(); a.remove(); };
+  const q = v => '"' + String(v).replace(/"/g,'""') + '"';
+
+  // ---------- tabs
+  function show(v){
+    document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v));
+    ['shift','totals','log','teams','more'].forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
+    ({shift: drawShift, totals: drawTotals, log: drawLog, teams: drawTeams, more: () => {}})[v]();
+  }
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => show(b.dataset.v));
+  const fillTeams = sel => { sel.innerHTML = ''; s.teams.forEach(t => sel.appendChild(el('option', {value: t.id, textContent: t.name || 'Unnamed team'}))); sel.value = s.team; };
+
+  // ---------- today's shift
+  function startDraft(){ const t = team(s.team); draft = {date: draft ? draft.date : today(), teamId: t.id, cash: '', card: '', people: t.staff.map(p => ({name: p.name, role: p.role, hours: ''}))}; }
+  let last = [];
+  function drawShift(){
+    if (!draft || draft.teamId !== s.team) startDraft();
+    fillTeams($('sTeam'));
+    $('sDate').value = draft.date; $('sCash').value = draft.cash; $('sCard').value = draft.card;
+    const t = team(s.team), box = $('sPeople'); box.innerHTML = '';
+    draft.people.forEach((p, i) => {
+      const name = el('input', {value: p.name, placeholder: 'Name'}); name.oninput = () => { p.name = name.value; calcShift(); };
+      const role = el('select'); t.roles.forEach(r => role.appendChild(el('option', {value: r.name, textContent: r.name})));
+      if (!t.roles.some(r => r.name === p.role)) p.role = t.roles[0] ? t.roles[0].name : '';
+      role.value = p.role; role.onchange = () => { p.role = role.value; calcShift(); };
+      const hrs = el('input', {value: p.hours, inputmode: 'decimal', placeholder: 'Hours'}); hrs.oninput = () => { p.hours = hrs.value; calcShift(); };
+      const x = el('button', {className: 'x', textContent: '×', title: 'Remove for this shift'}); x.onclick = () => { draft.people.splice(i,1); drawShift(); };
+      box.appendChild(el('div', {className: 'line'}, [name, role, hrs, x]));
+    });
+    calcShift();
+  }
+  function calcShift(){
+    const t = team(s.team);
+    const total = TipSplit.toCents(draft.cash) + TipSplit.toCents(draft.card);
+    const people = draft.people.map((p, i) => { const r = t.roles.find(r => r.name === p.role); return {name: p.name.trim() || ('Person ' + (i+1)), role: p.role, hours: Number(p.hours) || 0, weight: r ? Number(r.weight) || 0 : 0}; });
+    const shares = TipSplit.split(total, people);
+    last = people.map((p, i) => Object.assign(p, {cents: shares[i]})).filter(p => p.hours > 0);
+    const body = $('sRows'); body.innerHTML = '';
+    last.forEach(p => body.appendChild(el('tr', {}, [td(p.name), td(p.role), td(String(p.hours), 1), td(fmt(p.cents), 1)])));
+    $('sHrs').textContent = Math.round(last.reduce((a, p) => a + p.hours, 0)*100)/100 || '';
+    $('sTot').textContent = fmt(shares.reduce((a, b) => a + b, 0));
+    $('sTitle').textContent = (t.name ? t.name + ' · ' : '') + draft.date;
+    const m = $('sMsg'); m.className = 'note';
+    m.textContent = !total ? 'Enter the tips to see each share.' : !last.length ? 'Enter hours for at least one person.' : last.some(p => !p.weight) ? 'Someone has a role weight of 0. Check the weights under Teams.' : 'Shares add up exactly to the total.';
+    if (last.some(p => !p.weight)) m.className = 'note warn';
+    $('sSave').disabled = !(total && last.length);
+  }
+  $('sDate').oninput = () => { draft.date = $('sDate').value || today(); calcShift(); };
+  $('sTeam').onchange = () => { s.team = $('sTeam').value; save(); drawShift(); };
+  $('sCash').oninput = () => { draft.cash = $('sCash').value; calcShift(); };
+  $('sCard').oninput = () => { draft.card = $('sCard').value; calcShift(); };
+  $('sAdd').onclick = () => { const t = team(s.team); draft.people.push({name:'', role: t.roles[0] ? t.roles[0].name : '', hours:''}); drawShift(); };
+  $('sPrint').onclick = () => window.print();
+  $('sSave').onclick = () => {
+    const t = team(s.team);
+    s.shifts.push({id: uid(), date: draft.date, team: t.name, cash: TipSplit.toCents(draft.cash), card: TipSplit.toCents(draft.card), people: last.map(p => ({name: p.name, role: p.role, hours: p.hours, weight: p.weight, cents: p.cents}))});
+    s.shifts.sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+    save(); draft = null; drawShift();
+    $('sMsg').textContent = 'Saved. See it under Shift log and Totals.';
+  };
+
+  // ---------- totals
+  const range = r => {
+    const d = new Date(); const day = (d.getDay() + 6) % 7; // Monday = 0
+    const mon = new Date(d.getFullYear(), d.getMonth(), d.getDate() - day);
+    if (r === 'week') return [iso(mon), iso(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6))];
+    if (r === 'lastweek') return [iso(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 7)), iso(new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() - 1))];
+    if (r === 'month') return [iso(new Date(d.getFullYear(), d.getMonth(), 1)), iso(new Date(d.getFullYear(), d.getMonth() + 1, 0))];
+    return [iso(new Date(d.getFullYear(), d.getMonth() - 1, 1)), iso(new Date(d.getFullYear(), d.getMonth(), 0))];
+  };
+  let tot = [];
+  function drawTotals(){
+    if (!$('tFrom').value) [$('tFrom').value, $('tTo').value] = range('week');
+    tot = TipSplit.totals(s.shifts, $('tFrom').value, $('tTo').value);
+    const body = $('tRows'); body.innerHTML = '';
+    tot.forEach(t => body.appendChild(el('tr', {}, [td(t.name), td(String(t.shifts), 1), td(String(t.hours), 1), td(fmt(t.cents), 1)])));
+    if (!tot.length) body.appendChild(el('tr', {}, [el('td', {colSpan: 4, className: 'note', textContent: 'No saved shifts in these dates.'})]));
+    $('tHrs').textContent = Math.round(tot.reduce((a, t) => a + t.hours, 0)*100)/100;
+    $('tTot').textContent = fmt(tot.reduce((a, t) => a + t.cents, 0));
+    $('tTitle').textContent = 'Tips ' + $('tFrom').value + ' to ' + $('tTo').value;
+  }
+  $('tFrom').oninput = $('tTo').oninput = drawTotals;
+  document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { [$('tFrom').value, $('tTo').value] = range(b.dataset.r); drawTotals(); });
+  $('tPrint').onclick = () => window.print();
+  $('tCsv').onclick = () => {
+    const rows = [['Name','Shifts','Hours','Tips'].join(','), ...tot.map(t => [q(t.name), t.shifts, t.hours, (t.cents/100).toFixed(2)].join(','))];
+    const detail = ['', ['Date','Team','Name','Role','Hours','Share'].join(',')];
+    s.shifts.filter(sh => sh.date >= $('tFrom').value && sh.date <= $('tTo').value).forEach(sh => sh.people.forEach(p => detail.push([sh.date, q(sh.team), q(p.name), q(p.role), p.hours, (p.cents/100).toFixed(2)].join(','))));
+    download('tips-' + $('tFrom').value + '-to-' + $('tTo').value + '.csv', rows.concat(detail).join('\n'), 'text/csv');
+  };
+
+  // ---------- log
+  function drawLog(){
+    const box = $('lList'); box.innerHTML = '';
+    if (!s.shifts.length) { box.appendChild(el('p', {className: 'note', textContent: 'No shifts saved yet. Split a shift and press "Save shift to log".'})); return; }
+    s.shifts.slice().reverse().forEach(sh => {
+      const sum = sh.people.reduce((a, p) => a + p.cents, 0);
+      const tbl = el('table', {}, [el('tbody', {}, sh.people.map(p => el('tr', {}, [td(p.name), td(p.role), td(String(p.hours), 1), td(fmt(p.cents), 1)])))]);
+      const del = el('button', {textContent: 'Delete this shift'});
+      del.onclick = () => { if (del.dataset.sure) { s.shifts = s.shifts.filter(x => x.id !== sh.id); save(); drawLog(); } else { del.dataset.sure = 1; del.textContent = 'Tap again to delete'; } };
+      box.appendChild(el('details', {}, [el('summary', {textContent: sh.date + ' · ' + sh.team + ' · ' + fmt(sum) + ' · ' + sh.people.length + ' people'}), tbl, el('div', {className: 'actions noprint'}, [del])]));
+    });
+  }
+
+  // ---------- teams
+  function drawTeams(){
+    fillTeams($('mTeam'));
+    const t = team(s.team);
+    $('mName').value = t.name;
+    const rb = $('mRoles'); rb.innerHTML = '';
+    t.roles.forEach((r, i) => {
+      const n = el('input', {value: r.name, 'aria-label': 'Role name'}); n.onchange = () => { const old = r.name; r.name = n.value.trim() || old; t.staff.forEach(p => { if (p.role === old) p.role = r.name; }); save(); drawTeams(); };
+      const w = el('input', {value: r.weight, inputmode: 'decimal', 'aria-label': 'Weight'}); w.onchange = () => { r.weight = Number(w.value) || 0; save(); };
+      const x = el('button', {className: 'x', textContent: '×', title: 'Remove role'}); x.onclick = () => { if (t.roles.length > 1) { t.roles.splice(i,1); save(); drawTeams(); } };
+      rb.appendChild(el('div', {className: 'line', style: 'grid-template-columns:2fr 1fr auto'}, [n, w, x]));
+    });
+    const sb = $('mStaff'); sb.innerHTML = '';
+    t.staff.forEach((p, i) => {
+      const n = el('input', {value: p.name, placeholder: 'Name'}); n.onchange = () => { p.name = n.value; save(); };
+      const role = el('select'); t.roles.forEach(r => role.appendChild(el('option', {value: r.name, textContent: r.name}))); role.value = p.role; role.onchange = () => { p.role = role.value; save(); };
+      const x = el('button', {className: 'x', textContent: '×', title: 'Remove person'}); x.onclick = () => { t.staff.splice(i,1); save(); drawTeams(); };
+      sb.appendChild(el('div', {className: 'line', style: 'grid-template-columns:2fr 1.4fr auto'}, [n, role, x]));
+    });
+    $('mDel').disabled = s.teams.length < 2;
+    draft = null;
+  }
+  $('mTeam').onchange = () => { s.team = $('mTeam').value; save(); drawTeams(); };
+  $('mName').onchange = () => { team(s.team).name = $('mName').value.trim() || 'Unnamed team'; save(); drawTeams(); };
+  $('mNew').onclick = () => { const t = newTeam('Team ' + (s.teams.length + 1)); s.teams.push(t); s.team = t.id; save(); drawTeams(); };
+  $('mCopy').onclick = () => { const t = JSON.parse(JSON.stringify(team(s.team))); t.id = uid(); t.name += ' (copy)'; s.teams.push(t); s.team = t.id; save(); drawTeams(); };
+  $('mDel').onclick = () => { const b = $('mDel'); if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; return; } s.teams = s.teams.filter(t => t.id !== s.team); s.team = s.teams[0].id; delete b.dataset.sure; b.textContent = 'Delete team'; save(); drawTeams(); };
+  $('mAddRole').onclick = () => { const t = team(s.team); t.roles.push({name: 'Role ' + (t.roles.length + 1), weight: 1}); save(); drawTeams(); };
+  $('mAddStaff').onclick = () => { const t = team(s.team); t.staff.push({name: '', role: t.roles[0].name}); save(); drawTeams(); };
+
+  // ---------- backup, currency, blank sheet
+  $('bSave').onclick = () => download('tip-split-pro-backup-' + today() + '.json', JSON.stringify(s, null, 1), 'application/json');
+  $('bLoad').onchange = async () => {
+    const f = $('bLoad').files[0]; if (!f) return;
+    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.teams) || !Array.isArray(d.shifts) || !d.teams.length) throw 0; s = d; s.team = s.team || s.teams[0].id; save(); draft = null; $('bMsg').textContent = 'Restored ' + s.shifts.length + ' shifts and ' + s.teams.length + ' teams.'; }
+    catch (e) { $('bMsg').textContent = 'That file is not a Tip Split Pro backup.'; }
+    $('bLoad').value = '';
+  };
+  ['USD','EUR','GBP','PHP','CAD','AUD','NZD','SGD','INR','JPY','MXN','ZAR'].forEach(c => $('bCur').appendChild(el('option', {value: c, textContent: c})));
+  $('bCur').value = s.cur; $('bCur').onchange = () => { s.cur = $('bCur').value; save(); };
+  $('pBlank').onclick = () => {
+    const b = $('blank'); b.innerHTML = '';
+    b.appendChild(el('h2', {textContent: 'Tip-out sheet · Date: ____________  Shift: ____________'}));
+    b.appendChild(el('p', {textContent: 'Cash tips: ____________   Card tips: ____________   Total (T): ____________   Total points (P): ____________   T ÷ P = ____________ per point'}));
+    const rows = []; for (let i = 0; i < 14; i++) rows.push(el('tr', {className: 'blank'}, [td(''), td(''), td(''), td(''), td(''), td('')]));
+    b.appendChild(el('table', {}, [el('thead', {}, [el('tr', {}, ['Name','Role','Hours','Weight','Points (hours × weight)','Share (points × per point)'].map(h => el('th', {textContent: h})))]), el('tbody', {}, rows)]));
+    b.appendChild(el('p', {className: 'note', textContent: 'Signed (counted by): ____________________   Checked by: ____________________'}));
+    b.classList.remove('hide'); document.body.classList.add('print-blank');
+    window.print();
+    setTimeout(() => { b.classList.add('hide'); document.body.classList.remove('print-blank'); }, 500);
+  };
+
+  show('shift');
+})();
+</script>
+</body>
+</html>

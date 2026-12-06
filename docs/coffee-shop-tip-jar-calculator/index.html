@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee Shop Tip Jar Calculator – split café tips by hours</title>
+<meta name="description" content="Split a café or coffee shop tip jar between baristas by hours worked, for one shift or a whole week. Free tip calculator, no sign-up, prints cleanly.">
+<link rel="canonical" href="https://jeromebalico.github.io/micro-tool-agent/coffee-shop-tip-jar-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tip Split">
+<meta property="og:title" content="Coffee Shop Tip Jar Calculator – split café tips by hours">
+<meta property="og:description" content="Split a café or coffee shop tip jar between baristas by hours worked, for one shift or a whole week. Free tip calculator, no sign-up, prints cleanly.">
+<meta property="og:url" content="https://jeromebalico.github.io/micro-tool-agent/coffee-shop-tip-jar-calculator/">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../style.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Tip Split",
+   "url": "https://jeromebalico.github.io/micro-tool-agent/coffee-shop-tip-jar-calculator/",
+   "description": "Split a café or coffee shop tip jar between baristas by hours worked, for one shift or a whole week. Free tip calculator, no sign-up, prints cleanly.",
+   "applicationCategory": "BusinessApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How do baristas split tips?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Most cafés split the jar by hours worked, so each barista gets the same amount per hour. Some give trainees or other roles a different weight."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "How often should we split the tip jar?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Daily or weekly both work. For weekly splits, enter the week's total and each person's weekly hours."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Tip Split",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Coffee shop tip jar calculator",
+     "item": "https://jeromebalico.github.io/micro-tool-agent/coffee-shop-tip-jar-calculator/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<script data-goatcounter="https://jbtipsplit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<header class="noprint">
+  <nav class="crumbs"><a href="../">Tip Split</a> › Coffee shop tip jar calculator</nav>
+  <h1>Coffee shop tip jar calculator</h1>
+  <p class="sub">Split the café tip jar and card tips between baristas by hours worked, for a shift or a whole week.</p>
+  <p class="intro">Count the tip jar, add the card tips for the same period and enter each barista's hours. Tip Split shows what each person gets, down to the cent.</p>
+</header>
+
+<section class="card noprint">
+  <h2>1. Tips for this shift</h2>
+  <div class="money">
+    <div><label for="cash">Cash tips</label><input id="cash" inputmode="decimal" placeholder="0.00"></div>
+    <div><label for="card">Card tips</label><input id="card" inputmode="decimal" placeholder="0.00"></div>
+    <div class="cur"><label for="cur">Currency</label><select id="cur"></select></div>
+  </div>
+</section>
+
+<section class="card noprint">
+  <h2>2. Role weights</h2>
+  <p class="note">A weight of 1 means one share per hour. Give a role 1.5 to earn 50% more per hour, or 0.5 for half.</p>
+  <div class="roles" id="roles"></div>
+  <div class="actions"><button id="addRole">+ Add role</button></div>
+</section>
+
+<section class="card noprint">
+  <h2>3. Who worked</h2>
+  <div id="staff"></div>
+  <div class="actions"><button id="addStaff">+ Add person</button></div>
+</section>
+
+<section class="card" id="result">
+  <h2 id="resTitle">Breakdown</h2>
+  <table>
+    <thead><tr><th>Name</th><th>Role</th><th class="n">Hours</th><th class="n">Share</th></tr></thead>
+    <tbody id="rows"></tbody>
+    <tfoot><tr><td colspan="2">Total</td><td class="n" id="totHours"></td><td class="n" id="totAmt"></td></tr></tfoot>
+  </table>
+  <p class="note" id="msg"></p>
+  <div class="actions noprint">
+    <button class="primary" id="print">Print</button>
+    <button id="copy">Copy as text</button>
+    <button id="csv">Download CSV</button>
+    <button id="reset">Start over</button>
+  </div>
+</section>
+
+<section class="card noprint" id="fb">
+  <h2>Help make this better</h2>
+  <p class="note" style="margin-top:0">One tap, anonymous. We only count the button you press.</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="useful">👍 Useful</button>
+    <button data-fb="not-useful">👎 Not for me</button>
+  </div>
+  <p class="note">What would you want next?</p>
+  <div class="actions" style="margin-top:0">
+    <button data-fb="want-weekly">Weekly totals across shifts</button>
+    <button data-fb="want-share">Send each person their share</button>
+    <button data-fb="want-sales">Split by sales, not hours</button>
+    <button data-fb="want-saved-teams">Save several staff lists</button>
+  </div>
+  <p class="note" id="fbMsg">Something else? <a href="https://github.com/jeromebalico/micro-tool-agent/issues/new?title=Tip%20Split%20feedback" target="_blank" rel="noopener">Write to us</a> (needs a free GitHub account).</p>
+</section>
+
+<section class="card noprint pro-cta">
+  <h2>Need this every shift?</h2>
+  <p class="note" style="margin-top:0">Tip Split Pro saves several staff lists, logs each shift and adds up every person's tips for the week or month. Works offline.</p>
+  <div class="actions" style="margin-top:0"><a class="btn" href="../pro/">See Tip Split Pro</a></div>
+</section>
+
+<section class="card prose">
+  <h2>Worked example: a $420 week</h2>
+  <p>Four baristas work 20, 15, 25 and 10 hours: 70 hours in total, or $6 an hour. They get $120, $90, $150 and $60.</p>
+</section>
+
+<section class="card prose">
+  <h2>Tips for splitting a tip jar</h2>
+  <ul><li>Count the jar with two people present and write the total down.</li><li>Use the hours from your schedule or time clock, so nobody has to remember.</li><li>Print or share the breakdown so everyone can check their share.</li><li>Whether shift leads can share in the jar depends on local rules and their duties. Who may join a tip pool depends on where you work. In the US, for example, federal law says employers, managers and supervisors may not keep employees' tips, and states add their own rules (see the <a href="https://www.dol.gov/agencies/whd/fact-sheets/15-tipped-employees-flsa" rel="noopener">US Department of Labor fact sheet on tipped employees</a>). Check your local rules before you set up a pool.</li></ul>
+</section>
+
+<section class="card prose" id="faq">
+  <h2>Questions</h2>
+  <h3>How do baristas split tips?</h3>
+  <p>Most cafés split the jar by hours worked, so each barista gets the same amount per hour. Some give trainees or other roles a different weight.</p>
+  <h3>How often should we split the tip jar?</h3>
+  <p>Daily or weekly both work. For weekly splits, enter the week's total and each person's weekly hours.</p>
+</section>
+
+<nav class="card noprint related">
+  <h2>More tip calculators and guides</h2>
+  <ul>
+    <li><a href="../">Free tip split calculator</a></li>
+    <li><a href="../bartender-tip-out-calculator/">Bartender tip out calculator</a></li>
+    <li><a href="../how-to-split-tips/">How to split tips fairly</a></li>
+    <li><a href="../restaurant-tip-pool-calculator/">Restaurant tip pool calculator</a></li>
+    <li><a href="../salon-tip-split-calculator/">Salon tip split calculator</a></li>
+    <li><a href="../tip-pool-by-hours-calculator/">Tip pool calculator by hours worked</a></li>
+  </ul>
+</nav>
+
+<footer>
+  <p><strong>This tool only does the math.</strong> Tip pooling rules depend on your local labor laws (for example, who may join a pool and whether managers can share). Check them yourself. This is not legal or payroll advice.</p>
+  <p>Your staff list is saved only in this browser. We count anonymous visits (no cookies, no names or amounts) to see if the tool is useful.</p>
+</footer>
+</main>
+
+<script>window.TIPSPLIT_PRESET = {"roles":[{"name":"Barista","weight":1},{"name":"Shift lead","weight":1}],"staffRoles":["Barista","Barista","Barista","Shift lead"]};</script>
+<script src="../split.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
